@@ -13,9 +13,9 @@ import {
   LogOut,
   Menu,
   ShoppingBag,
-  Wrench,
   X,
 } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -31,9 +31,14 @@ const publicLinks = [
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-2">
-      <span className="grid h-10 w-10 place-items-center rounded-xl bg-navy text-amber">
-        <Wrench className="h-5 w-5" />
-      </span>
+      <Image
+        src="/logo.png"
+        alt="BARGNY MECA"
+        width={40}
+        height={40}
+        className="h-10 w-10 rounded-xl"
+        priority
+      />
       <span className={cn('leading-tight', light ? 'text-white' : 'text-navy')}>
         <span className="display block text-lg font-semibold tracking-tight">BARGNY MECA</span>
         <span className={cn('text-[11px] uppercase tracking-[0.18em]', light ? 'text-white/70' : 'text-muted')}>

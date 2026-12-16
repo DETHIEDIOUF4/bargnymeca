@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   title: 'BARGNY MECA — Diagnostic automobile & pièces',
   description:
     'Diagnostic automobile sur nos zones d’intervention, pièces détachées — partout au Sénégal.',
+  icons: {
+    icon: [
+      { url: '/favicon.png', type: 'image/png' },
+      { url: '/logo.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180' }],
+  },
+  manifest: '/site.webmanifest',
 };
 
 export const viewport: Viewport = {

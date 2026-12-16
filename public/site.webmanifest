@@ -1,0 +1,11 @@
+{
+  "name": "BARGNY MECA",
+  "short_name": "Bargny Meca",
+  "description": "Diagnostic automobile et pièces détachées",
+  "icons": [
+    { "src": "/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "theme_color": "#0f172a",
+  "background_color": "#0f172a",
+  "display": "standalone"
+}
