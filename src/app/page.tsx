@@ -1,103 +1,146 @@
-import Image from "next/image";
+import { ButtonLink } from '@/components/ui/button';
+import { formatCfa } from '@/lib/format';
+import { IMAGES, SERVICE_FALLBACK, thumb } from '@/lib/media';
+import { ArrowRight, CheckCircle2, MapPin, Shield, Smartphone } from 'lucide-react';
+import Link from 'next/link';
 
-export default function Home() {
+const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1';
+
+async function getJson<T>(path: string, fallback: T): Promise<T> {
+  try {
+    const res = await fetch(`${API}${path}`, { next: { revalidate: 60 } });
+    if (!res.ok) return fallback;
+    return res.json();
+  } catch {
+    return fallback;
+  }
+}
+
+export default async function HomePage() {
+  const [services, zones, products] = await Promise.all([
+    getJson<any[]>('/diagnostic-services', []),
+    getJson<any[]>('/zones', []),
+    getJson<{ data: any[] }>('/products?limit=4', { data: [] }),
+  ]);
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <div>
+      <section className="relative overflow-hidden bg-navy text-white">
+        <div
+          className="absolute inset-0 opacity-35"
+          style={{ backgroundImage: `url(${IMAGES.hero})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/40" />
+        <div className="mesh absolute inset-0 opacity-40" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 md:py-24">
+          <p className="mono text-xs uppercase tracking-[0.28em] text-amber">Diagnostic · Pièces · Mobile</p>
+          <h1 className="display mt-4 max-w-2xl text-4xl leading-[1.1] text-white md:text-6xl">
+            Un atelier clair, un rendez-vous en 4 étapes.
+          </h1>
+          <p className="mt-4 max-w-lg text-base text-white/75 md:text-lg">
+            Pièces partout au Sénégal. Diagnostic à domicile ou au garage sur nos zones. Suivi sur mobile.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/diagnostic" className="h-12">
+              Prendre rendez-vous <ArrowRight className="h-4 w-4" />
+            </ButtonLink>
+            <ButtonLink href="/boutique" variant="ghost" className="h-12 border-white/20 bg-white/10 text-white hover:bg-white/20">
+              Catalogue pièces
+            </ButtonLink>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-3 px-4 py-8 md:grid-cols-3">
+        {[
+          { n: '01', icon: MapPin, title: 'Lieu + tarif', text: 'Domicile ou garage. Le prix se calcule tout de suite.' },
+          { n: '02', icon: Smartphone, title: 'Créneau', text: 'Jour, heure, un tap. Pas de va-et-vient inutile.' },
+          { n: '03', icon: Shield, title: 'Paiement', text: 'Vous payez, l’équipe vérifie, le rendez-vous est confirmé.' },
+        ].map((item) => (
+          <div key={item.title} className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-line">
+            <p className="mono text-xs text-amber-2">{item.n}</p>
+            <item.icon className="mt-2 h-5 w-5 text-navy" />
+            <h3 className="mt-2 font-semibold text-navy">{item.title}</h3>
+            <p className="mt-1 text-sm text-muted">{item.text}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-6">
+        <div className="mb-5 flex items-end justify-between">
+          <div>
+            <p className="mono text-xs uppercase tracking-[0.2em] text-muted">Atelier</p>
+            <h2 className="display text-3xl text-navy">Diagnostics</h2>
+          </div>
+          <Link href="/services" className="text-sm font-semibold text-amber-2">Tous les services</Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {services.slice(0, 3).map((s) => {
+            const min = s.prices?.length ? Math.min(...s.prices.map((p: any) => p.price)) : null;
+            const img = thumb(s.imageUrl || SERVICE_FALLBACK[s.slug] || IMAGES.tools, 640);
+            return (
+              <Link key={s.id} href="/diagnostic" className="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-line">
+                <div className="h-40 bg-navy-2 bg-cover bg-center" style={{ backgroundImage: `url(${img})` }} />
+                <div className="p-4">
+                  <h3 className="font-semibold text-navy">{s.name}</h3>
+                  <p className="mt-1 line-clamp-2 text-sm text-muted">{s.description}</p>
+                  <p className="mt-3 text-sm font-semibold text-amber-2">
+                    {min ? `Dès ${formatCfa(min)}` : 'Selon zone'} · {s.durationMinutes} min
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-8">
+        <div className="mb-5 flex items-end justify-between">
+          <div>
+            <p className="mono text-xs uppercase tracking-[0.2em] text-muted">Stock</p>
+            <h2 className="display text-3xl text-navy">Pièces</h2>
+          </div>
+          <Link href="/boutique" className="text-sm font-semibold text-amber-2">Boutique</Link>
+        </div>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {(products.data ?? []).map((p) => (
+            <Link key={p.id} href={`/boutique/produit/${p.slug}`} className="rounded-2xl bg-white p-3 shadow-card ring-1 ring-line">
+              <div
+                className="h-28 rounded-xl bg-sand bg-cover bg-center"
+                style={{ backgroundImage: `url(${thumb(p.images?.[0]?.imageUrl, 400)})` }}
+              />
+              <p className="mt-2 text-xs text-muted">{p.brand}</p>
+              <p className="line-clamp-2 text-sm font-semibold text-navy">{p.name}</p>
+              <p className="mt-1 text-sm font-bold">{formatCfa(p.sellingPrice)}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-10">
+        <div className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-line md:p-8">
+          <h2 className="display text-3xl text-navy">Zones de diagnostic</h2>
+          <p className="mt-2 text-sm text-muted">
+            Uniquement pour le diagnostic. La boutique reste ouverte partout au Sénégal.
+          </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+            {zones.map((z) => (
+              <div key={z.id} className="rounded-xl bg-sand p-4">
+                <MapPin className="h-4 w-4 text-amber-2" />
+                <p className="mt-2 font-semibold text-navy">{z.name}</p>
+                <p className="text-sm text-muted">{z.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <div className="flex items-center gap-2 text-sm text-muted">
+          <CheckCircle2 className="h-4 w-4 text-ok" />
+          Un rendez-vous n’est confirmé qu’après vérification du paiement.
+        </div>
+      </section>
     </div>
   );
 }
