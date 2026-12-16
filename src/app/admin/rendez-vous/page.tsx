@@ -54,7 +54,7 @@ export default function AdminAppointments() {
                 onClick={async () => {
                   await api(`/admin/appointments/${a.id}/reject`, {
                     method: 'PATCH',
-                    body: JSON.stringify({ comment: 'Refus administratif' }),
+                    body: JSON.stringify({ comment: 'Refus administratif .' }),
                   });
                   load();
                 }}
